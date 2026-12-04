@@ -11,7 +11,8 @@ ExecStart=/usr/bin/rclone mount ${RCLONE_REMOTE}: ${UPLOAD_LOCATION} \
   --config=%h/.config/rclone/rclone.conf \
   --cache-dir=%h/.cache/rclone \
   --vfs-cache-mode full \
-  --vfs-cache-max-size 80G \
+  --vfs-cache-max-size 40G \
+  --vfs-cache-min-free-space 25G \
   --transfers 200
 Restart=on-failure
 RestartSec=10
