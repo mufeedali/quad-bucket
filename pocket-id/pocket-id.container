@@ -14,7 +14,7 @@ WantedBy=multi-user.target default.target
 [Container]
 # Container properties
 ContainerName=pocket-id
-Image=ghcr.io/pocket-id/pocket-id:v2.19.3
+Image=ghcr.io/pocket-id/pocket-id:v3.1.0
 AutoUpdate=registry
 Pull=newer
 HealthCmd=["/app/pocket-id","healthcheck"]
@@ -28,13 +28,14 @@ Notify=healthy
 EnvironmentFile=.env
 
 # User options
-UserNS=keep-id
+UserNS=keep-id:uid=65532,gid=65532
 
 # Network options
 Network=shared-network
 
 # Volume binds
-Volume=%h/container-data/pocket-id:/app/data
+Volume=%h/container-data/pocket-id/data:/app/data
+Volume=%h/container-data/pocket-id/cache:/app/cache
 
 # Traefik Labels
 Label="traefik.enable=true"
