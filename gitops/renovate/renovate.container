@@ -8,7 +8,7 @@ EnvironmentFile=%h/.config/containers/systemd/.env
 
 [Container]
 # Container properties
-Image=ghcr.io/renovatebot/renovate:45.43.8
+Image=ghcr.io/renovatebot/renovate:45.44.5
 
 # Environment options
 Environment=LOG_LEVEL=info
