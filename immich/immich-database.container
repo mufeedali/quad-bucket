@@ -14,7 +14,7 @@ WantedBy=multi-user.target default.target
 [Container]
 # Container properties
 ContainerName=immich-postgres
-Image=ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
+Image=ghcr.io/immich-app/postgres:19-vectorchord1.5.0
 AutoUpdate=registry
 Pull=newer
 ShmSize=128mb
