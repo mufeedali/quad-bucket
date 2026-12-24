@@ -14,7 +14,7 @@ WantedBy=multi-user.target default.target
 [Container]
 # Container properties
 ContainerName=firefly-db
-Image=docker.io/library/mariadb:13.0.2
+Image=docker.io/library/mariadb:13.1.2
 AutoUpdate=registry
 Pull=newer
 
