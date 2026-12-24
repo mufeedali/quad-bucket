@@ -22,7 +22,7 @@ Pull=newer
 EnvironmentFile=.env
 
 # User options
-UserNS=keep-id:uid=%U,gid=%G
+UserNS=keep-id:uid=65534,gid=65534
 
 # Network options
 Network=shared-network

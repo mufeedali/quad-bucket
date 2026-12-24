@@ -17,5 +17,8 @@ Environment=RENOVATE_ENDPOINT=https://git.${DOMAIN_URL}/api/v1
 Environment=RENOVATE_PLATFORM=forgejo
 EnvironmentFile=.env
 
+# User options
+UserNS=keep-id:uid=12021,gid=0
+
 # Volume binds
 Volume=%h/container-data/renovate:/tmp/renovate
