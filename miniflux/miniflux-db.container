@@ -1,0 +1,42 @@
+[Unit]
+Description=Miniflux DB - Postgres instance for Miniflux
+
+[Service]
+EnvironmentFile=%h/.config/containers/systemd/.env
+EnvironmentFile=%h/.config/containers/systemd/miniflux/.env
+Restart=on-abnormal
+TimeoutStartSec=60s
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target default.target
+
+[Container]
+# Container properties
+ContainerName=miniflux-db
+Image=docker.io/library/postgres:19.0-alpine
+AutoUpdate=registry
+Pull=newer
+
+# Environment options
+EnvironmentFile=.env
+
+# User options
+UserNS=keep-id:uid=999,gid=999
+
+# Network options
+Network=miniflux.network
+
+# Volume binds
+Volume=%h/container-data/miniflux-db:/var/lib/postgresql
+
+# Health options
+HealthCmd=/usr/local/bin/pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}
+HealthInterval=10s
+HealthRetries=3
+HealthStartPeriod=30s
+Notify=healthy
+
+# Glance Labels
+Label="glance.parent=miniflux"
+Label="glance.name=DB"

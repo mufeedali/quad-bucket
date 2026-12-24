@@ -1,0 +1,48 @@
+[Unit]
+Description=Firefly III - Personal finance manager
+PartOf=firefly-db.service
+Requires=firefly-db.service
+After=firefly-db.service
+
+[Service]
+EnvironmentFile=%h/.config/containers/systemd/.env
+Restart=on-abnormal
+TimeoutStartSec=60s
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target default.target
+
+[Container]
+# Container properties
+ContainerName=firefly-iii-core
+Image=docker.io/fireflyiii/core:version-6.7.9
+AutoUpdate=registry
+Pull=newer
+
+# Environment options
+EnvironmentFile=.env
+
+# User options
+UserNS=keep-id:uid=33,gid=33
+
+# Network options
+Network=shared-network
+Network=firefly.network
+NetworkAlias=firefly-app
+
+# Volume binds
+Volume=%h/container-data/firefly-upload:/var/www/html/storage/upload
+Volume=./container-secrets/:/run/secrets/:ro
+
+# Traefik Labels
+Label="traefik.enable=true"
+Label="traefik.http.routers.firefly.rule=Host(`firefly.${DOMAIN_URL}`)"
+Label="traefik.http.routers.firefly.entrypoints=web-secure,web-secure-internal"
+
+# Glance Labels
+Label="glance.name=Firefly III"
+Label="glance.icon=si:fireflyiii"
+Label="glance.url=https://firefly.${DOMAIN_URL}"
+Label="glance.description=Personal Finance Manager"
+Label="glance.id=fireflyiii"

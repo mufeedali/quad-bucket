@@ -1,0 +1,44 @@
+[Unit]
+Description=Miniflux - Feed Reader
+PartOf=miniflux-db.service
+Requires=miniflux-db.service pocket-id.service
+After=miniflux-db.service pocket-id.service
+
+[Service]
+EnvironmentFile=%h/.config/containers/systemd/.env
+Restart=on-abnormal
+TimeoutStartSec=60s
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target default.target
+
+[Container]
+# Container properties
+ContainerName=miniflux
+Image=ghcr.io/miniflux/miniflux:2.3.4
+AutoUpdate=registry
+Pull=newer
+
+# Environment options
+EnvironmentFile=.env
+Environment=RUN_MIGRATIONS=1
+Environment=OAUTH2_PROVIDER=oidc
+Environment=OAUTH2_USER_CREATION=1
+Environment=DISABLE_LOCAL_AUTH=true
+
+# Network options
+Network=shared-network
+Network=miniflux.network
+
+# Traefik Labels
+Label="traefik.enable=true"
+Label="traefik.http.routers.miniflux.rule=Host(`news.${DOMAIN_URL}`)"
+Label="traefik.http.routers.miniflux.entrypoints=web-secure,web-secure-internal"
+
+# Glance Labels
+Label="glance.name=Miniflux"
+Label="glance.icon=auto-invert sh:miniflux-dark"
+Label="glance.url=https://news.${DOMAIN_URL}"
+Label="glance.description=Feed Reader"
+Label="glance.id=miniflux"

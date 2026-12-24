@@ -1,0 +1,42 @@
+[Unit]
+Description=Joplin DB - Postgres instance for Joplin
+
+[Service]
+EnvironmentFile=%h/.config/containers/systemd/.env
+EnvironmentFile=%h/.config/containers/systemd/joplin/.env
+Restart=on-abnormal
+TimeoutStartSec=60s
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target default.target
+
+[Container]
+# Container properties
+ContainerName=joplin-db
+Image=docker.io/library/postgres:19.0
+AutoUpdate=registry
+Pull=newer
+
+# Environment options
+EnvironmentFile=.env
+
+# User options
+UserNS=keep-id:uid=999,gid=999
+
+# Network options
+Network=joplin.network
+
+# Volume binds
+Volume=%h/container-data/joplin-db:/var/lib/postgresql
+
+# Health options
+HealthCmd=/usr/bin/pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}
+HealthInterval=10s
+HealthRetries=3
+HealthStartPeriod=30s
+Notify=healthy
+
+# Glance Labels
+Label="glance.parent=joplin"
+Label="glance.name=DB"

@@ -1,0 +1,48 @@
+[Unit]
+Description=Joplin Server - Note sync server
+PartOf=joplin-db.service
+Requires=joplin-db.service
+After=joplin-db.service
+
+[Service]
+EnvironmentFile=%h/.config/containers/systemd/.env
+Restart=on-abnormal
+TimeoutStartSec=60s
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target default.target
+
+[Container]
+# Container properties
+ContainerName=joplin-app
+Image=docker.io/joplin/server:3.7.3
+AutoUpdate=registry
+Pull=newer
+
+# Environment options
+EnvironmentFile=.env
+Environment=APP_PORT=22300
+Environment=DB_CLIENT=pg
+Environment=POSTGRES_PORT=5432
+Environment=POSTGRES_HOST=joplin-db
+Environment=MAILER_ENABLED=1
+Environment=MAILER_PORT=465
+Environment=MAILER_SECURITY=tls
+
+# Network options
+Network=shared-network
+Network=joplin.network
+
+# Traefik Labels
+Label="traefik.enable=true"
+Label="traefik.http.routers.joplin.rule=Host(`joplin.${DOMAIN_URL}`)"
+Label="traefik.http.routers.joplin.entrypoints=web-secure,web-secure-internal"
+Label="traefik.http.services.joplin.loadbalancer.server.port=22300"
+
+# Glance Labels
+Label="glance.name=Joplin"
+Label="glance.icon=si:joplin"
+Label="glance.url=https://joplin.${DOMAIN_URL}"
+Label="glance.description=Note-taking application"
+Label="glance.id=joplin"

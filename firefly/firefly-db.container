@@ -1,0 +1,46 @@
+[Unit]
+Description=Firefly III DB - MariaDB instance for Firefly III
+
+[Service]
+EnvironmentFile=%h/.config/containers/systemd/.env
+EnvironmentFile=%h/.config/containers/systemd/firefly/.env
+Restart=on-abnormal
+TimeoutStartSec=60s
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target default.target
+
+[Container]
+# Container properties
+ContainerName=firefly-db
+Image=docker.io/library/mariadb:13.0.2
+AutoUpdate=registry
+Pull=newer
+
+# Environment options
+Environment=MYSQL_RANDOM_ROOT_PASSWORD=yes
+Environment=MYSQL_USER=firefly
+Environment=MYSQL_DATABASE=firefly
+Environment=MYSQL_PASSWORD_FILE=/run/secrets/firefly-db-password
+
+# User options
+UserNS=keep-id:uid=999,gid=999
+
+# Network options
+Network=firefly.network
+
+# Volume binds
+Volume=%h/container-data/firefly-db:/var/lib/mysql
+Volume=./container-secrets/:/run/secrets/:ro
+
+# Health options
+HealthCmd=/usr/local/bin/healthcheck.sh --connect --innodb_initialized
+HealthInterval=10s
+HealthRetries=5
+HealthStartPeriod=30s
+Notify=healthy
+
+# Glance Labels
+Label="glance.parent=fireflyiii"
+Label="glance.name=DB"

@@ -1,0 +1,38 @@
+[Unit]
+Description=Firefly III cron - runs scheduled jobs
+PartOf=firefly.service
+Requires=firefly.service
+After=firefly.service
+
+[Service]
+EnvironmentFile=%h/.config/containers/systemd/.env
+EnvironmentFile=%h/.config/containers/systemd/firefly/.env
+Restart=on-abnormal
+TimeoutStartSec=60s
+TimeoutStopSec=30s
+
+[Install]
+WantedBy=multi-user.target default.target
+
+[Container]
+# Container properties
+ContainerName=firefly-cron
+Image=docker.io/library/alpine:3.24
+AutoUpdate=registry
+Pull=newer
+
+# Environment options
+EnvironmentFile=.env
+
+# Network options
+Network=firefly.network
+
+# Volume binds
+Volume=./cron.sh:/cron.sh:ro
+
+# Command
+Exec=sh /cron.sh
+
+# Glance Labels
+Label="glance.parent=fireflyiii"
+Label="glance.name=Cron"
