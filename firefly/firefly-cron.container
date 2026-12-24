@@ -17,7 +17,7 @@ WantedBy=multi-user.target default.target
 [Container]
 # Container properties
 ContainerName=firefly-cron
-Image=docker.io/library/alpine:3.24
+Image=docker.io/library/alpine:3.25
 AutoUpdate=registry
 Pull=newer
 
